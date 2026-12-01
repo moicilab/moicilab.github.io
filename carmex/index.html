@@ -80,7 +80,11 @@ function pintar(d){
   h+='<div class="btns">'
     +'<a class="btn main" href="'+wa+encodeURIComponent("Hola, quiero agendar cita para mi "+u.vehiculo+".")+'" rel="noopener">Agendar cita por WhatsApp</a>'
     +'<a class="btn" href="'+wa+encodeURIComponent("Hola, tengo un problema con la reparación de mi "+u.vehiculo+" (placas "+u.placas+"). ¿Me pueden ayudar?")+'" rel="noopener">Tengo un problema con mi reparación</a>';
-  if(t.resena&&t.resena.indexOf("PEGA_AQUI")<0){h+='<a class="btn" href="'+esc(t.resena)+'" rel="noopener">Dejar mi opinión en Google</a>';}
+  if(t.resena&&t.resena.indexOf("PEGA_AQUI")<0){
+  h+='<a class="btn" href="'+esc(t.resena)+'" rel="noopener" target="_blank">Dejar mi opinión en Google</a>';
+}else{
+  h+='<div class="btn" style="opacity:.6;border-style:dashed;cursor:default">Dejar mi opinión en Google · Enlace pendiente</div>';
+}
   h+='</div><h2>Historial</h2><ul>'
     +s.slice().reverse().map(function(r){var c=CLASE[r.tipo]||"t1";
       return '<li class="'+c+'"><span class="tag '+c+'">'+esc(r.tipo)+'</span><br><b>'+esc(r.servicio)+'</b><br><small>'+fd(r.fecha)+' · '+nf(r.km)+' km</small></li>';}).join("")
